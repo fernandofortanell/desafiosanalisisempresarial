@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Desafíos Clave del Análisis de Negocio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a1f;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 10px 10px;
+            z-index: 0;
+        }
+
+        body::before {
+            top: 0;
+            left: 0;
+            mask-image: linear-gradient(to right, white 50%, transparent 100%);
+        }
+
+        body::after {
+            bottom: 0;
+            right: 0;
+            mask-image: linear-gradient(to left, white 50%, transparent 100%);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            background-image: radial-gradient(circle at center, #3A2E7A 0%, #0a0a1f 60%);
+        }
+
+        .card-container {
+            perspective: 1000px;
+        }
+        .card {
+            position: relative;
+            width: 100%;
+            min-height: 200px;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: rgba(28, 28, 94, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            border: 1px solid;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .card-front:hover {
+             box-shadow: 0 0 25px rgba(var(--glow-color), 0.5), 0 0 10px rgba(var(--glow-color), 0.3);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background-color: #2a2a68;
+        }
+        .card-number {
+            position: absolute;
+            top: -0.5rem;
+            right: 1rem;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.05);
+            z-index: 0;
+            line-height: 1;
+            user-select: none;
+        }
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .card-icon {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        .card-front:hover .card-icon {
+            transform: scale(1.1);
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 0.75rem;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .flip-indicator {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.2);
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        .animate-on-scroll {
+            opacity: 0;
+        }
+        .animate-on-scroll.is-visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="main-container">
+        <header class="text-center py-20 px-4">
+            <div class="relative z-10 animate-on-scroll is-visible">
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white">Desafíos Clave en el Análisis de Negocio</h1>
+                <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-gray-300">Una visión interactiva de los obstáculos y sus soluciones en los enfoques Tradicional y Ágil.</p>
+            </div>
+        </header>
+
+        <main class="container mx-auto p-4 md:p-8">
+            
+            <!-- Desafíos Fundamentales -->
+            <section id="fundamental-challenges" class="mb-20">
+                <h2 class="section-title animate-on-scroll" style="background-image: linear-gradient(to right, #a78bfa, #c084fc);">Desafíos Fundamentales (Ambos Enfoques)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">01</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧶</span>Ambigüedad y Volatilidad</h3>
+                                    <p class="text-gray-300">Gestionar requisitos incompletos, poco claros o que cambian constantemente.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                                <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                                <p class="text-gray-300">Co-crear claridad junto al stakeholder sumergiéndose en el dominio del problema. La ambigüedad es un fallo del proceso, no del cliente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">02</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⚯</span>Alineación de Stakeholders</h3>
+                                    <p class="text-gray-300">Identificar, involucrar y alinear a todos los stakeholders, gestionando sus expectativas divergentes.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                                <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                                <p class="text-gray-300">Mapear la influencia de los stakeholders y sus motivaciones. Actuar como un diplomático para construir coaliciones y gestionar la política interna.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.2s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">03</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧪</span>Comunicación Ineficaz y Silos</h3>
+                                    <p class="text-gray-300">La falta de canales de comunicación claros entre negocio, equipo técnico y otros departamentos.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                                <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                                <p class="text-gray-300">Facilitar la definición de objetivos de negocio compartidos (ej. OKRs) que trasciendan los silos. La colaboración surge de una visión unificada.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">04</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">◎</span>Definición del Problema</h3>
+                                    <p class="text-gray-300">La tendencia a empezar a desarrollar una solución sin haber diagnosticado el problema de negocio.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                                <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                                <p class="text-gray-300">Desafiar el planteamiento inicial y diagnosticar la causa raíz del problema. Re-enmarcar el rol de 'tomador de requisitos' a 'asesor estratégico'.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">05</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">❖</span>Conocimiento del Dominio</h3>
+                                    <p class="text-gray-300">La carencia de un entendimiento profundo del sector, modelo de negocio y procesos de la empresa.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Desarrollar una especialización profunda y continua en un dominio de negocio para pasar de facilitador a una fuente proactiva de innovación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desafíos Tradicionales -->
+            <section id="traditional-challenges" class="mb-20">
+                <h2 class="section-title animate-on-scroll" style="background-image: linear-gradient(to right, #a78bfa, #c084fc);">Desafíos del Análisis de Negocio Tradicional</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">06</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⛢</span>Rigidez ante el Cambio</h3>
+                                    <p class="text-gray-300">La dificultad para adaptarse a los cambios del mercado o de los requisitos una vez que el proyecto ha comenzado.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Navegar la inercia cultural desvinculando el cambio de la noción de fracaso. Superar la falacia del 'costo hundido' con liderazgo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">07</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧉</span>Exceso de Documentación</h3>
+                                    <p class="text-gray-300">La creación de documentación excesiva que ralentiza el proceso y se vuelve obsoleta rápidamente.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Reemplazar el traspaso estático de documentos con un diálogo dinámico. La documentación excesiva crea una falsa sensación de seguridad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">08</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧗</span>Retroalimentación Tardía</h3>
+                                    <p class="text-gray-300">Recibir la opinión del usuario solo al final del ciclo, aumentando el riesgo de construir el producto equivocado.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Implementar ciclos de feedback cortos y constantes para maximizar las oportunidades de aprendizaje. El feedback tardío ahoga la innovación.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">09</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧬</span>Analista como Cuello de Botella</h3>
+                                    <p class="text-gray-300">El analista se convierte en el único intermediario, lo que puede degradar y ralentizar la comunicación.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Impulsar un cambio estructural hacia equipos multifuncionales. Evolucionar de ser un intermediario a un facilitador de la construcción colectiva de conocimiento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desafíos Ágiles -->
+            <section id="agile-challenges" class="mb-20">
+                <h2 class="section-title animate-on-scroll" style="background-image: linear-gradient(to right, #a78bfa, #c084fc);">Desafíos del Análisis de Negocio Ágil</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                     <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">10</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⛶</span>Resistencia Cultural</h3>
+                                    <p class="text-gray-300">El choque entre la mentalidad ágil y las estructuras jerárquicas tradicionales.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Asegurar el patrocinio ejecutivo para crear un entorno que permita la agilidad. La transformación debe ser impulsada desde la cima (top-down).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">11</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⧡</span>Equilibrio en Documentación</h3>
+                                    <p class="text-gray-300">Encontrar el punto de documentación "justo lo suficiente" sin caer en la burocracia.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Tratar la documentación como una inversión. Documentar solo cuando el costo de la ambigüedad futura supere el costo de su creación y mantenimiento.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.2s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">12</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⭯</span>Gestión del Product Backlog</h3>
+                                    <p class="text-gray-300">Mantener un backlog ordenado, priorizado por valor y refinado constantemente.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Facilitar conversaciones estratégicas para definir una visión de producto clara. Un backlog caótico es síntoma de una estrategia débil.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">13</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">✧</span>Imprevisibilidad a Largo Plazo</h3>
+                                    <p class="text-gray-300">La dificultad para dar estimaciones precisas de costo, tiempo y alcance a largo plazo.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Cambiar la conversación de 'costo por alcance' (output) a 'valor por presupuesto' (outcome). Vender una inversión, no una lista de características.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-container animate-on-scroll" style="animation-delay: 0.1s;">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">14</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⟷</span>Participación Continua</h3>
+                                    <p class="text-gray-300">Mantener a los stakeholders clave constantemente involucrados y disponibles.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Si un stakeholder no participa, cuestionar la prioridad estratégica del proyecto. Demostrar valor tangible en cada sprint para justificar su tiempo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desafío Emergente -->
+            <section id="emerging-challenge" class="mb-16">
+                <h2 class="section-title animate-on-scroll" style="background-image: linear-gradient(to right, #a78bfa, #c084fc);">Desafío Emergente y Transversal</h2>
+                <div class="grid grid-cols-1">
+                     <div class="card-container animate-on-scroll">
+                        <div class="card" onclick="this.classList.toggle('is-flipped')">
+                            <div class="card-face card-front" style="border-color: #FFCC00; --glow-color: 255, 204, 0;">
+                                <div class="card-number">15</div>
+                                <div class="card-content">
+                                    <h3 class="card-title" style="color: #FFCC00;"><span class="card-icon" style="color: #F58634;">⚡</span>Adaptación a la Era Digital</h3>
+                                    <p class="text-gray-300">La necesidad de evolucionar, integrando habilidades en análisis de datos, visualización y una comprensión de la IA para seguir siendo relevante.</p>
+                                </div>
+                                <div class="flip-indicator">⟳</div>
+                            </div>
+                            <div class="card-face card-back" style="border-color: #FFCC00;">
+                               <h4 class="font-bold text-lg mb-2 text-white">Estrategia de Mitigación</h4>
+                               <p class="text-gray-300">Evolucionar hacia un rol híbrido de 'Analista de Negocio Digital', integrando competencias en datos, IA y estrategia de producto.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="text-center py-10">
+                 <div class="animate-on-scroll">
+                    <h3 class="text-2xl font-bold text-white">Fernando Fortanel</h3>
+                    <p class="text-gray-400">Business Relationship Manager | Product Owner | Business Analyst |</p>
+                 </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center py-8 text-gray-500 mt-12 border-t border-gray-700">
+            <p>Infografía de Desafíos en el Análisis de Negocio.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
